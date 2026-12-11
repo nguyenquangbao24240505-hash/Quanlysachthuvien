@@ -24,6 +24,7 @@ public class SachThamKhao extends Sach {
         return soLuong * donGia + thue;
     }
     //hiển thị thông tin sách tham khảo 
+    @Override 
     public void hienThiThongTin() {
         super.hienThiThongTin();
         System.out.println("Thue: " +thue);

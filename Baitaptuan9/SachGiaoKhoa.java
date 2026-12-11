@@ -21,7 +21,7 @@ public class SachGiaoKhoa extends Sach{
     //Tính thành tiền sách giáo khoa
     @Override
     public double tinhThanhTien() {
-        if (tinhTrang.equalsIgnoreCase("Moi")){
+        if (tinhTrang !=null && tinhTrang.equalsIgnoreCase("Moi")){
             return soLuong * donGia;
         }
         else

@@ -1,6 +1,6 @@
 package baitaptuan9;
 import java.util.Scanner;
-public class Sach {
+public abstract class Sach implements IThanhTien { //nếu trong thân có method trừu tượng thì lớp cha phải biến thành abstract, lớp trừu tượng không tạo ra được đối tượng.
     protected String maSach;
     protected String ngayNhap;
     protected double donGia;
@@ -41,7 +41,5 @@ public class Sach {
         System.out.println("Nha xuat ban: " +nhaXuatBan);     
     }
     // Tính thành tiền 
-    public double tinhThanhTien(){
-        return 0;
-    }         
+    public abstract double tinhThanhTien(); //lớp cha quy định lớp con làm method tinhThanhTien vì nó trừu tượng, nếu lớp con không làm thì báo lỗi, còn không phải abstract method thì lớp con có quyền triển khai hoặc không.
 }//end class 

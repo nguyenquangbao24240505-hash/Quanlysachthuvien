@@ -14,6 +14,10 @@ public class Baitaptuan9 {
             System.out.println("5. Tinh thanh tien STK");
             System.out.println("6. Tinh trung binh don gia STK");
             System.out.println("7. Xuat SGK theo nha xuat ban");
+            System.out.println("8. Tinh tong tien tat ca sach");
+            System.out.println("9. Tim kiem sach theo ma sach");
+            System.out.println("10. Sua thong tin sach");
+            System.out.println("11. Xoa sach");
             System.out.println("0. Thoat");
             System.out.println("--------------------------------------");
             System.out.println("Nhap lua chon: ");
@@ -87,7 +91,70 @@ public class Baitaptuan9 {
                         }
                     }
                     break;
+                
+                case 8:
+                    double tongTien = 0;
+                    for (Sach s : ds) {
+                        tongTien += s.tinhThanhTien();
+                    }
+                    System.out.println("Tong tien tat ca sach: " +tongTien);
+                    break;
+                    
+                case 9:
+                    System.out.println("Nhap ma sach can tim: ");
+                    String maTim = Sach.sc.nextLine();
+                    boolean timThay = false;
 
+                    for (Sach s : ds) {
+                        if (maTim.equalsIgnoreCase(s.maSach)) {
+                            s.hienThiThongTin();
+                            timThay = true;
+                            break;
+                        }
+                    }
+                    if (!timThay) {
+                        System.out.println("Khong tim thay sach!");
+                    }
+                    break;
+                
+                case 10:
+                    System.out.println("Nhap ma sach can sua: ");
+                    String maSua = Sach.sc.nextLine();
+                    boolean timThaySua = false;
+
+                    for (Sach s : ds) {
+                        if (maSua.equalsIgnoreCase(s.maSach)) {
+                            s.nhapThongTin();
+                            timThaySua = true;
+                            System.out.println("Sua thong tin thanh cong!");
+                            break;
+                        }
+                    }
+
+                    if (!timThaySua) {
+                        System.out.println("Khong tim thay sach!");
+                    }
+                    break;
+                    
+                case 11:
+                    System.out.println("Nhap ma sach can xoa: ");
+                    String maXoa = Sach.sc.nextLine();
+                    boolean timThayXoa = false;
+
+                    for (int i = 0; i < ds.size(); i++) {
+                        if (maXoa.equalsIgnoreCase(ds.get(i).maSach)) {
+                            ds.remove(i);
+                            timThayXoa = true;
+                            System.out.println("Xoa sach thanh cong!");
+                            break;
+                        }       
+                    }
+
+                    if (!timThayXoa) {
+                        System.out.println("Khong tim thay sach!");
+                    }
+                    break;
+                    
                 case 0:
                     System.out.println("Thoat chuong trinh!");
                     break;
